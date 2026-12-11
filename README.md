@@ -183,12 +183,16 @@ These results are competitive with related work (e.g. they exceed the PSNR of th
 
 ```
 .
-├── preprocessing/      # Noise estimation, dataset curation, GT selection
-├── data/               # Patch dataset, LR-HR generation, speckle noise
-├── models/             # Generator (RRDB, UpsampleBlock), Discriminator, CBAM
-├── losses/             # L1, VGG19 perceptual, relativistic adversarial, total G loss
-├── train.py            # Pre-training + GAN training (config dict inside)
-├── test.py             # Internal test metrics + external-test inference
+├── code/               # Notebook versions of the core modules
+│   ├── dataset.ipynb
+│   ├── losses.ipynb
+│   └── model.ipynb
+├── dataset.py          # Patch dataset, LR-HR pair generation, synthetic speckle noise, dataloaders
+├── losses.py           # L1, VGG19 perceptual, relativistic adversarial, total Generator loss
+├── model.py            # Generator (RRDB, UpsampleBlock), Discriminator, CBAM configurations
+├── train.ipynb         # Generator pre-training + adversarial (GAN) training (parameter dict inside)
+├── test.ipynb          # Internal test metrics + external-test inference (OCTDL / OCTID)
+├── testXAI.ipynb       # Explainability: CBAM attention maps and uncertainty maps
 └── README.md
 ```
 
